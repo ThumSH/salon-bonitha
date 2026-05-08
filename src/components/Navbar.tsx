@@ -68,8 +68,8 @@ export function Navbar() {
   const bgScrolled = isDark ? "rgba(15,10,5,0.98)" : "rgba(255,253,248,0.98)";
   const bgTop      = isDark ? "rgba(0,0,0,0.15)"   : "rgba(255,255,255,0.3)";
 
-  /* Logo filter: light page → black, dark page → white */
-  const logoFilter = isDark ? "drop-shadow(0 2px 6px rgba(0,0,0,0.8))" : "brightness(0) drop-shadow(0 1px 4px rgba(255,255,255,0.7))";
+  /* Logo filter: original colour with drop shadow for contrast */
+  const logoFilter = isDark ? "drop-shadow(0 2px 6px rgba(0,0,0,0.8))" : "drop-shadow(0 1px 4px rgba(255,255,255,0.7))";
 
   return (
     <motion.nav
@@ -95,7 +95,7 @@ export function Navbar() {
             alt="Salon Bonitha"
             className="w-auto transition-[filter] duration-500"
             style={{
-              height: "clamp(3.5rem, 6vw, 5.5rem)",
+              height: "clamp(4.5rem, 8vw, 7rem)",
               filter: logoFilter,
             }}
           />
@@ -180,8 +180,8 @@ export function Navbar() {
             aria-hidden="true"
             className="mb-2 w-auto"
             style={{
-              height: "4rem",
-              filter: isDark ? "drop-shadow(0 1px 4px rgba(0,0,0,0.3))" : "brightness(0)",
+              height: "6rem",
+              filter: logoFilter,
             }}
           />
 

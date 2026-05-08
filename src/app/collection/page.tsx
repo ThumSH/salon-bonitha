@@ -137,7 +137,7 @@ export default function BridalPage() {
 
   return (
     <>
-      {/* <Navbar /> */}
+      <Navbar />
 
       <main className="font-sans" style={{ background: "#F9F6EE" }}>
 
@@ -317,10 +317,10 @@ export default function BridalPage() {
             BOOKING CTA
         ══════════════════════════════════════════════════════ */}
         <BookingCTA />
-
-        {/* <Testimonials /> */}
-        {/* <Footer /> */}
       </main>
+
+      <Testimonials />
+      <Footer />
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap');
