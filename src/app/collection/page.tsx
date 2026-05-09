@@ -809,11 +809,10 @@ function QuoteSection() {
     <section className="relative overflow-hidden py-40" aria-label="Bonitha philosophy">
       {/* Background image */}
       <div className="absolute inset-0">
-        <Image
+        <img
           src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=2000&auto=format&fit=crop"
           alt=""
-          fill
-          className="object-cover"
+          className="absolute inset-0 w-full h-full object-cover"
           aria-hidden="true"
         />
         <div className="absolute inset-0" style={{ background: "rgba(13,10,6,0.82)" }} />

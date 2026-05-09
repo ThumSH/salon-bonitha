@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: "Salon Bonitha — Sri Lanka's Premier Bridal Atelier",
   description:
     "Where every bride becomes legendary. Sri Lanka's most celebrated bridal and celebrity salon. Artistry, luxury, and legacy — all under one roof.",
+  icons : {
+    icon: '/design.svg',
+  },
 };
 
 export default function RootLayout({

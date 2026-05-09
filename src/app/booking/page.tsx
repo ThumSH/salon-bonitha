@@ -31,35 +31,35 @@ export default function BookingPage() {
       <main className="bg-[#FDFBF7] min-h-screen pt-32 pb-24 md:pt-40 md:pb-32 selection:bg-[#C5A059]/20">
         <div className="max-w-7xl mx-auto px-8 md:px-14">
           
-          {/* ── Header ── */}
-          <motion.div 
-            ref={headerRef}
-            className="mb-16 md:mb-24 max-w-2xl"
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: EASE }}
-          >
-            <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#C5A059] mb-4">
-              Reservations
-            </p>
-            <h1 className="font-serif text-4xl md:text-6xl text-[#1A1610] font-light mb-6 leading-tight">
-              Book your <br />
-              <span className="italic text-[#C5A059]">consultation.</span>
-            </h1>
-            <p className="font-sans text-[13px] leading-[2.2] text-[#1A1610]/60 max-w-lg">
-              We invite you to experience the artistry of Salon Bonitha. Please fill out the form below to inquire about bridal styling, editorial services, or private consultations, and our team will be in touch shortly.
-            </p>
-          </motion.div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
             
-            {/* ── Form Section ── */}
-            <motion.div 
-              className="lg:col-span-7"
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-            >
+            <div className="lg:col-span-7 flex flex-col">
+              {/* ── Header ── */}
+              <motion.div 
+                ref={headerRef}
+                className="mb-16 md:mb-24 max-w-2xl"
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, ease: EASE }}
+              >
+                <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#C5A059] mb-4">
+                  Reservations
+                </p>
+                <h1 className="font-serif text-4xl md:text-6xl text-[#1A1610] font-light mb-6 leading-tight">
+                  Book your <br />
+                  <span className="italic text-[#C5A059]">consultation.</span>
+                </h1>
+                <p className="font-sans text-[13px] leading-[2.2] text-[#1A1610]/60 max-w-lg">
+                  We invite you to experience the artistry of Salon Bonitha. Please fill out the form below to inquire about bridal styling, editorial services, or private consultations, and our team will be in touch shortly.
+                </p>
+              </motion.div>
+
+              {/* ── Form Section ── */}
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+              >
               {formStatus === "success" ? (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -129,6 +129,7 @@ export default function BookingPage() {
                 </form>
               )}
             </motion.div>
+          </div>
 
             {/* ── Info Sidebar ── */}
             <motion.div 

@@ -8,7 +8,7 @@ import { Navbar }     from "../../components/Navbar";
 import { Footer }     from "../../components/Footer";
 import { BookingCTA } from "../../components/BookingCTA";
 
-const MotionImage = motion(Image);
+const MotionImage = motion.create(Image);
 
 const EASE      = [0.25, 0.46, 0.45, 0.94] as const;
 const EASE_SILK = [0.22, 1,    0.36, 1   ] as const;
@@ -347,7 +347,7 @@ function ServiceRow({
                     <div className="w-full h-full" style={{ background: s.gradient }} />
                   ) : (
                     <Image
-                      src={s.img.startsWith('https') ? s.img : `/${s.img}`}
+                      src={s.img.startsWith('http') || s.img.startsWith('/') ? s.img : `/${s.img}`}
                       alt={s.name}
                       fill
                       className="object-cover transition-transform duration-700 hover:scale-105"

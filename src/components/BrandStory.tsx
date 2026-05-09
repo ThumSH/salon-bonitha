@@ -53,7 +53,7 @@ export function BrandStory() {
           >
             {/* Photographic Background */}
             <Image
-              src="p-14.webp"
+              src="/p-14.webp"
               alt="Salon Bonitha Atelier"
               fill
               className="object-cover"
