@@ -240,8 +240,8 @@ export function Hero() {
           custom={1} variants={fadeUpVariants}
           initial="hidden" animate={inView ? "visible" : "hidden"}
         >
-          <MagneticButton href="#contact"     variant="primary">Book Consultation</MagneticButton>
-          <MagneticButton href="#collections" variant="ghost">View Collections</MagneticButton>
+          <MagneticButton href="/booking"     variant="primary">Book Consultation</MagneticButton>
+          <MagneticButton href="/collection"  variant="ghost">View Collections</MagneticButton>
         </motion.div>
         </div>
 

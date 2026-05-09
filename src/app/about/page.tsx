@@ -315,7 +315,7 @@ function AtelierLocation() {
         >
           {/* Note the grayscale and contrast filters applied here for aesthetics */}
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63383.08573177893!2d79.91428389669527!3d6.841261324103138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25069caa2f53b%3A0xe7eae3a8b1f1214d!2sPannipitiya!5e0!3m2!1sen!2slk!4v1715400000000!5m2!1sen!2slk"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.6847751598807!2d80.20330387358503!3d6.037922528618516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae17394215c60f7%3A0x8eae456f356342c9!2sSalon%20Bonitha!5e0!3m2!1sen!2slk!4v1778297579549!5m2!1sen!2slk"
             width="100%"
             height="100%"
             style={{ border: 0 }}
