@@ -9,37 +9,27 @@ const EASE = [0.25, 0.46, 0.45, 0.94] as const;
 const GALLERY = [
   {
     id: 1,
-    src: "https://images.unsplash.com/photo-1595956553066-524e6c1b48a1?q=80&w=1600&auto=format&fit=crop",
+    src: "p-13.webp",
     span: "md:col-span-2 md:row-span-2",
   },
   {
     id: 2,
-    src: "https://images.unsplash.com/photo-1606136968306-bac2b28c87a5?q=80&w=800&auto=format&fit=crop",
+    src: "p-22.webp",
     span: "md:col-span-1 md:row-span-1",
   },
   {
     id: 3,
-    src: "https://images.unsplash.com/photo-1595286424266-5e58f411e5ae?q=80&w=800&auto=format&fit=crop",
+    src: "p-12.webp",
     span: "md:col-span-1 md:row-span-1",
   },
   {
     id: 4,
-    src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=800&auto=format&fit=crop",
+    src: "p-24.webp",
     span: "md:col-span-1 md:row-span-1",
   },
   {
     id: 5,
-    src: "https://images.unsplash.com/photo-1583939002660-8f9f603c621e?q=80&w=1600&auto=format&fit=crop",
-    span: "md:col-span-2 md:row-span-1",
-  },
-  {
-    id: 6,
-    src: "https://images.unsplash.com/photo-1512496015851-a1fbaf69ba08?q=80&w=800&auto=format&fit=crop",
-    span: "md:col-span-1 md:row-span-1",
-  },
-  {
-    id: 7,
-    src: "https://images.unsplash.com/photo-1611077544831-29177aa0d6c2?q=80&w=1600&auto=format&fit=crop",
+    src: "ab.webp",
     span: "md:col-span-2 md:row-span-1",
   },
 ] as const;
@@ -141,7 +131,7 @@ export function CelebritySection() {
                 variants={cardVariants}
                 initial="hidden"
               animate={inView ? "visible" : "hidden"}
-                className={`group relative overflow-hidden bg-bonitha-charcoal/40 ${img.span} h-[340px] md:h-auto cursor-default`}
+                className={`group relative overflow-hidden bg-bonitha-charcoal/40 ${img.span} h-85 md:h-auto cursor-default`}
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105"

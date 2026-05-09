@@ -1,178 +1,136 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import { Navbar }     from "../../components/Navbar";
 import { Footer }     from "../../components/Footer";
 import { BookingCTA } from "../../components/BookingCTA";
 import { Marquee }    from "../../components/Marquee";
 
+const MotionImage = motion(Image);
+
 const EASE      = [0.25, 0.46, 0.45, 0.94] as const;
 const EASE_SILK = [0.22, 1,    0.36, 1   ] as const;
 
-/* ─── Extended celebrity portfolio ──────────────────────────────── */
-const PORTFOLIO = [
-  { name: "Dinusha Ponnamperuma", category: "Film & Television", event: "National Awards 2024",
-    gradient: "linear-gradient(155deg,#0A0608 0%,#1A0C12 38%,#2E1520 65%,#0A0608 100%)", accent: "rgba(180,50,80,0.18)" },
-  { name: "Sachini Ayendra",      category: "Modelling",         event: "Colombo Fashion Week",
-    gradient: "linear-gradient(155deg,#060808 0%,#0C1A18 38%,#152E2A 65%,#060808 100%)", accent: "rgba(50,160,120,0.15)" },
-  { name: "Nilmini Fernando",     category: "Media Personality", event: "Broadcast Awards",
-    gradient: "linear-gradient(155deg,#080806 0%,#18160A 38%,#2A2410 65%,#080806 100%)", accent: "rgba(212,175,55,0.2)" },
-  { name: "Priyanka Samaraweera", category: "Entrepreneur",      event: "Colombo Gala Dinner",
-    gradient: "linear-gradient(155deg,#06080A 0%,#0C1218 38%,#141E2E 65%,#06080A 100%)", accent: "rgba(100,130,200,0.15)" },
-  { name: "Umayangana Wickrama",  category: "Film Actress",      event: "Dérapage Film Premiere",
-    gradient: "linear-gradient(155deg,#0A0606 0%,#1E0C0C 38%,#321515 65%,#0A0606 100%)", accent: "rgba(200,80,60,0.16)" },
-  { name: "Ayesha Fasreen",       category: "Television Host",   event: "Prime Time Gala",
-    gradient: "linear-gradient(155deg,#070608 0%,#14101A 38%,#221A2E 65%,#070608 100%)", accent: "rgba(140,100,200,0.15)" },
-  { name: "Shehara Jayawardena",  category: "Brand Ambassador",  event: "Luxury Lifestyle Awards",
-    gradient: "linear-gradient(155deg,#060808 0%,#0A1414 38%,#142020 65%,#060808 100%)", accent: "rgba(60,180,160,0.14)" },
-  { name: "Nayanathara Silva",    category: "Social Entrepreneur", event: "Gala for the Arts",
-    gradient: "linear-gradient(155deg,#080806 0%,#141208 38%,#201E0C 65%,#080806 100%)", accent: "rgba(212,175,55,0.16)" },
+/* ─── Photography Showcase ─────────────────────────────────────── */
+const PHOTOGRAPHY = [
+  { id: 1, src: "p-21.webp", span: "md:col-span-2 md:row-span-2" },
+  { id: 2, src: "p-5.webp", span: "md:col-span-1 md:row-span-1" },
+  { id: 3, src: "p-6.webp", span: "md:col-span-1 md:row-span-1" },
+  { id: 4, src: "p-4.webp", span: "md:col-span-1 md:row-span-1" },
+  { id: 5, src: "p-7.webp", span: "md:col-span-2 md:row-span-1" },
 ] as const;
 
-const SERVICES = [
-  { no: "01", name: "Red Carpet Styling",  desc: "Event-specific looks engineered for camera, flash, and crowd — crafted to command every room you enter." },
-  { no: "02", name: "Editorial Makeup",    desc: "Magazine-ready artistry for covers, campaigns, and brand partnerships. We speak the language of fashion directors." },
-  { no: "03", name: "Hair Presentation",   desc: "From sleek contemporary architecture to voluminous old-Hollywood — each style is a statement, not an afterthought." },
-  { no: "04", name: "Personal Styling",    desc: "A retained relationship. We learn your wardrobe, your calendar, and your public image — then we perfect it." },
-] as const;
-
-export default function CelebrityPage() {
+export default function AboutPage() {
   const heroRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const inView  = useInView(textRef, { once: true, margin: "-5% 0px" });
 
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const bgScale  = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.5]);
-  const textY    = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const heroBgY   = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   return (
     <>
       <Navbar />
 
-      <main>
+      <main className="bg-[#FDFBF7]">
         {/* ════════════════════════════════════════════════════
-            HERO — full-bleed dark cinematic
+            HERO — elegant editorial text focus
         ════════════════════════════════════════════════════ */}
         <section
           ref={heroRef}
-          className="relative min-h-screen overflow-hidden flex items-end"
-          aria-label="Celebrity page hero"
+          // UPDATED: Changed flex-col-reverse to flex-col. Text on top for mobile.
+          className="relative min-h-[70vh] md:min-h-[85vh] overflow-hidden flex flex-col md:flex-row bg-[#FDFBF7]"
+          aria-label="About page hero"
         >
-          {/* Parallax background */}
-          <motion.div
-            className="absolute inset-0"
-            style={{ scale: bgScale, opacity: heroOpacity }}
-            aria-hidden="true"
-          >
-            <div className="absolute inset-0" style={{
-              background: "linear-gradient(160deg,#060402 0%,#0E0906 25%,#181208 45%,#0E0906 75%,#060402 100%)"
-            }} />
-            <div className="absolute inset-0" style={{
-              backgroundImage:
-                "radial-gradient(ellipse 65% 55% at 30% 40%,rgba(212,175,55,0.13) 0%,transparent 65%)," +
-                "radial-gradient(ellipse 40% 45% at 75% 65%,rgba(212,175,55,0.07) 0%,transparent 55%)",
-            }} />
-            <div className="absolute inset-0 opacity-[0.03]" style={{
-              backgroundImage:
-                "repeating-linear-gradient(45deg,#D4AF37 0px,#D4AF37 1px,transparent 1px,transparent 9px)",
-            }} />
-            <div className="absolute inset-0" style={{
-              background: "radial-gradient(ellipse 100% 80% at 50% 50%,transparent 40%,rgba(6,4,2,0.7) 100%)"
-            }} />
-          </motion.div>
-
-          {/* Content */}
+          {/* Right Content (50%) - SWAPPED TO BE THE FIRST BLOCK IN JSX */}
           <motion.div
             ref={textRef}
-            className="relative z-10 w-full max-w-7xl mx-auto px-8 pb-24 pt-48 md:px-14"
+            className="relative z-10 w-full md:w-1/2 flex flex-col justify-center px-8 py-24 pt-40 md:px-14 lg:px-20"
             style={{ y: textY }}
           >
             <motion.p
-              className="mb-6 font-sans text-[9px] tracking-[0.52em] uppercase text-bonitha-gold/70"
+              className="mb-6 font-sans text-[10px] tracking-[0.5em] uppercase text-[#C5A059]"
               initial={{ opacity: 0, y: 14 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, ease: EASE }}
             >
-              Salon Bonitha · Celebrity Clientele
+              The Story of Salon Bonitha
             </motion.p>
 
-            {["WE DRESS", "ICONS."].map((line, i) => (
-              <div key={line} className="overflow-hidden leading-none">
-                <motion.h1
-                  className={`font-serif font-light text-bonitha-silk ${i === 1 ? "italic text-bonitha-gold/85" : ""}`}
-                  style={{ fontSize: "clamp(3.5rem, 10vw, 11rem)", lineHeight: 0.9 }}
-                  initial={{ y: "108%", opacity: 0 }}
-                  animate={inView ? { y: "0%", opacity: 1 } : {}}
-                  transition={{ duration: 1.5, ease: EASE_SILK, delay: i * 0.16 + 0.2 }}
-                >
-                  {line}
-                </motion.h1>
-              </div>
-            ))}
+            <div className="overflow-hidden leading-none mb-4">
+              <motion.h1
+                className="font-serif font-light text-[#1A1610]"
+                style={{ fontSize: "clamp(3.5rem, 9vw, 8.5rem)", lineHeight: 0.95 }}
+                initial={{ y: "110%", opacity: 0 }}
+                animate={inView ? { y: "0%", opacity: 1 } : {}}
+                transition={{ duration: 1.5, ease: EASE_SILK, delay: 0.2 }}
+              >
+                Two decades of <br />
+                <span className="italic text-[#C5A059]">refined artistry.</span>
+              </motion.h1>
+            </div>
 
-            <motion.div className="mt-10 mb-8 h-px w-20 origin-left bg-bonitha-gold"
+            <motion.div className="mt-10 mb-8 h-px w-20 origin-left bg-[#C5A059]"
               initial={{ scaleX: 0 }} animate={inView ? { scaleX: 1 } : {}}
-              transition={{ duration: 1.2, delay: 0.65, ease: EASE }} />
+              transition={{ duration: 1.2, delay: 0.7, ease: EASE }} />
 
             <motion.p
-              className="max-w-sm font-serif italic font-light text-lg leading-relaxed text-bonitha-silk/45 md:text-xl"
+              className="max-w-2xl font-serif italic font-light text-lg leading-relaxed text-[#1A1610]/70 md:text-xl"
               initial={{ opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
             >
-              Sri Lanka&apos;s elite trust one name for every camera,
-              every ceremony, every red carpet.
+              Founded on the belief that every bride deserves to feel like a masterpiece, Salon Bonitha has grown into Sri Lankas premier destination for luxury bridal and editorial styling.
             </motion.p>
           </motion.div>
 
-          {/* Gradient into body */}
-          <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-            style={{ background: "linear-gradient(to bottom,transparent,#1A1A1A)" }}
-            aria-hidden="true" />
-        </section>
-
-        {/* ════════════════════════════════════════════════════
-            MARQUEE — dark
-        ════════════════════════════════════════════════════ */}
-        <Marquee theme="dark" />
-
-        {/* ════════════════════════════════════════════════════
-            EXTENDED PORTFOLIO GRID
-        ════════════════════════════════════════════════════ */}
-        <section className="bg-bonitha-charcoal py-32 lg:py-48" aria-label="Celebrity portfolio">
-          <div className="mx-auto max-w-7xl px-8 md:px-14">
-            <GridHeader />
-            <div className="mt-16 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
-              {PORTFOLIO.map((p, i) => (
-                <CelebrityCard key={p.name} person={p} index={i} />
-              ))}
-            </div>
+          {/* Left Image (50%) - SWAPPED TO BE THE SECOND BLOCK IN JSX */}
+          <div className="relative z-0 w-full md:w-1/2 min-h-[40vh] md:min-h-[85vh] flex items-center justify-center p-8 md:p-12 lg:p-16">
+            <motion.div
+              className="relative w-full max-w-lg aspect-4/5 rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(26,22,16,0.08)] bg-[#2A2A2A]"
+              style={{ y: heroBgY }}
+              aria-hidden="true"
+            >
+              <MotionImage
+                src="/p-28.webp"
+                alt="About — Salon Bonitha"
+                fill
+                priority
+                className="object-cover object-center"
+                style={{ scale: heroScale }}
+              />
+            </motion.div>
           </div>
         </section>
 
         {/* ════════════════════════════════════════════════════
-            CELEBRITY SERVICES
+            MARQUEE
         ════════════════════════════════════════════════════ */}
-        <section className="bg-bonitha-alabaster py-32 lg:py-44" aria-label="Celebrity services">
-          <div className="mx-auto max-w-7xl px-8 md:px-14">
-            <ServicesHeader />
-            <div className="mt-16 grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-4 bg-bonitha-charcoal/8">
-              {SERVICES.map((s, i) => (
-                <div key={s.no} className="bg-bonitha-alabaster">
-                  <CelebServiceCard s={s} index={i} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Marquee theme="light" />
+
+        {/* ════════════════════════════════════════════════════
+            FOUNDER SECTION
+        ════════════════════════════════════════════════════ */}
+        <FounderSection />
+
+        {/* ════════════════════════════════════════════════════
+            PHOTOGRAPHY SHOWCASE
+        ════════════════════════════════════════════════════ */}
+        <PhotographySection />
 
         {/* ════════════════════════════════════════════════════
             PULL QUOTE
         ════════════════════════════════════════════════════ */}
         <QuoteSection />
+
+        {/* ════════════════════════════════════════════════════
+            LOCATION & MAP
+        ════════════════════════════════════════════════════ */}
+        <AtelierLocation />
 
         {/* ════════════════════════════════════════════════════
             BOOKING CTA
@@ -187,136 +145,186 @@ export default function CelebrityPage() {
 
 /* ─── Sub-components ────────────────────────────────────────────── */
 
-function GridHeader() {
+function FounderSection() {
   const ref    = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+
   return (
-    <div ref={ref} className="flex flex-col md:flex-row md:items-end md:justify-between">
-      <div>
-        <motion.p className="mb-4 font-sans text-[9px] tracking-[0.48em] uppercase text-bonitha-gold"
-          initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.8 }}>
-          The Roster
-        </motion.p>
-        <div className="overflow-hidden">
-          <motion.h2 className="font-serif font-light text-bonitha-silk" style={{ fontSize: "clamp(2rem,4vw,4.5rem)" }}
-            initial={{ y: "100%", opacity: 0 }} animate={inView ? { y: "0%", opacity: 1 } : {}}
-            transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}>
-            Dressed by Bonitha
-          </motion.h2>
-        </div>
+    <section className="relative bg-white py-24 md:py-32 overflow-hidden" aria-label="Meet the Founder">
+      <Image src="/svg2.svg" alt="" width={480} height={480} className="absolute -left-32 top-24 w-120 opacity-[0.03] pointer-events-none" />
+      <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-8 md:px-14 grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center">
+        {/* Image */}
+        <motion.div
+          className="relative aspect-3/4 md:aspect-4/5 overflow-hidden bg-bonitha-ivory"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={inView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 1.2, ease: EASE }}
+        >
+          <Image
+            src="/own.webp"
+            alt="The Founder"
+            fill
+            className="object-cover"
+          />
+        </motion.div>
+
+        {/* Text */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={inView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 1.0, delay: 0.2, ease: EASE }}
+        >
+          <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#C5A059] mb-4">The Visionary</p>
+          <h2 className="font-serif text-4xl md:text-5xl text-[#1A1610] mb-8 font-light">Meet the Founder</h2>
+          <div className="space-y-6 font-sans text-[13px] leading-[2.2] text-[#1A1610]/60">
+            <p>
+              With a career spanning over twenty years, the founder has redefined the landscape of bridal artistry in Sri Lanka. What began as an intimate studio has blossomed into a sanctuary for women seeking unparalleled elegance and precision on their most important days.
+            </p>
+            <p>
+              Her philosophy is simple: makeup and styling should never mask who you are, but rather elevate your natural grace. She has cultivated a team of senior artists who share this vision, ensuring every client experiences the signature Bonitha touch.
+            </p>
+            <p>
+              From mastering traditional Kandyan and Osariya draping to pioneering contemporary editorial looks, her dedication to the craft remains the heartbeat of our atelier.
+            </p>
+          </div>
+        </motion.div>
       </div>
-      <motion.p className="mt-6 max-w-xs font-sans text-[12px] leading-relaxed text-bonitha-silk/30 md:mt-0 md:text-right"
-        initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.8, delay: 0.3 }}>
-        A confidential relationship with Sri Lanka&apos;s most visible women.
-      </motion.p>
-    </div>
+    </section>
   );
 }
 
-function CelebrityCard({ person, index }: { person: typeof PORTFOLIO[number]; index: number }) {
-  const ref    = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-8% 0px" });
-  return (
-    <motion.div ref={ref} className="group relative aspect-[3/4] overflow-hidden"
-      initial={{ opacity: 0, y: 44, scale: 0.96 }}
-      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-      transition={{ duration: 1.0, ease: EASE, delay: index * 0.09 }}>
-      <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]"
-           style={{ background: person.gradient }} />
-      <div className="absolute inset-0" style={{
-        backgroundImage: `radial-gradient(ellipse 55% 60% at 40% 38%,${person.accent} 0%,transparent 60%)` }} />
-      <div className="absolute inset-0 opacity-[0.04]" style={{
-        backgroundImage: "repeating-linear-gradient(45deg,#D4AF37 0px,#D4AF37 1px,transparent 1px,transparent 9px)" }} />
-      <div className="absolute inset-x-0 bottom-0 h-3/4" style={{
-        background: "linear-gradient(to top,rgba(6,4,2,0.92) 0%,transparent 100%)" }} />
-      <div className="absolute inset-x-0 top-0 h-px scale-x-0 bg-bonitha-gold origin-left transition-transform duration-700 group-hover:scale-x-100" />
-      <div className="absolute inset-x-0 bottom-0 z-10 p-5 translate-y-1.5 transition-transform duration-500 group-hover:translate-y-0">
-        <p className="mb-1 font-sans text-[7.5px] tracking-[0.4em] uppercase text-bonitha-gold/65">{person.event}</p>
-        <h3 className="font-serif text-base font-light leading-snug text-white">{person.name}</h3>
-        <div className="overflow-hidden">
-          <p className="mt-1 font-sans text-[9px] text-white/35 translate-y-4 opacity-0 transition-all duration-400 delay-75 group-hover:translate-y-0 group-hover:opacity-100">
-            {person.category}
-          </p>
-        </div>
-        <div className="mt-3 h-px w-0 bg-bonitha-gold transition-all duration-700 delay-100 group-hover:w-6" />
-      </div>
-    </motion.div>
-  );
-}
-
-function ServicesHeader() {
-  const ref    = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-12% 0px" });
-  return (
-    <div ref={ref}>
-      <motion.p className="mb-4 font-sans text-[9px] tracking-[0.48em] uppercase text-bonitha-gold"
-        initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ duration: 0.8 }}>
-        Our Offering
-      </motion.p>
-      <div className="overflow-hidden">
-        <motion.h2 className="font-serif font-light text-bonitha-charcoal" style={{ fontSize: "clamp(2rem,4vw,4.2rem)" }}
-          initial={{ y: "100%", opacity: 0 }} animate={inView ? { y: "0%", opacity: 1 } : {}}
-          transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}>
-          For the woman who is always watched.
-        </motion.h2>
-      </div>
-    </div>
-  );
-}
-
-function CelebServiceCard({ s, index }: { s: typeof SERVICES[number]; index: number }) {
-  const ref    = useRef<HTMLDivElement>(null);
+function PhotographySection() {
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+
   return (
-    <motion.div ref={ref} className="group relative flex flex-col p-8 border border-transparent hover:border-bonitha-gold/40 transition-colors duration-500"
-      initial={{ opacity: 0, y: 36 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, ease: EASE, delay: index * 0.1 }}>
-      <div className="absolute left-0 top-0 h-0 w-px bg-bonitha-gold transition-all duration-500 group-hover:h-12" />
-      <div className="absolute left-0 top-0 h-px w-0 bg-bonitha-gold transition-all duration-500 group-hover:w-12" />
-      <p className="mb-5 font-serif font-light text-bonitha-charcoal/12 group-hover:text-bonitha-gold/35 transition-colors duration-400"
-         style={{ fontSize: "3rem" }}>{s.no}</p>
-      <div className="mb-4 h-px w-8 origin-left scale-x-0 bg-bonitha-gold transition-transform duration-500 group-hover:scale-x-100" />
-      <h3 className="mb-4 font-serif text-xl font-light text-bonitha-charcoal">{s.name}</h3>
-      <p className="font-sans text-[12.5px] leading-[1.85] text-bonitha-charcoal/50">{s.desc}</p>
-      <p className="mt-5 font-sans text-[9px] tracking-[0.3em] uppercase text-bonitha-gold/0 transition-all duration-400 delay-75 group-hover:text-bonitha-gold">
-        Enquire →
-      </p>
-    </motion.div>
+    <section className="relative bg-[#FDFBF7] py-24 md:py-32 overflow-hidden" aria-label="Wedding Photography Showcase">
+      <Image src="/svg3.svg" alt="" width={480} height={480} className="absolute -right-32 bottom-24 w-120 opacity-[0.03] pointer-events-none" />
+      <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-8 md:px-14">
+        <motion.div
+          className="text-center mb-16 md:mb-24"
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: EASE }}
+        >
+          <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#C5A059] mb-4">The Gallery</p>
+          <h2 className="font-serif text-4xl md:text-5xl text-[#1A1610] font-light">Moments in Time</h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:auto-rows-[350px]">
+          {PHOTOGRAPHY.map((photo, i) => (
+            <motion.div
+              key={photo.id}
+              className={`relative overflow-hidden group bg-white ${photo.span} aspect-square md:aspect-auto`}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.9, delay: i * 0.1, ease: EASE }}
+            >
+              <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
+              <Image
+                src={`/${photo.src}`}
+                alt="Salon Bonitha Photography"
+                fill
+                className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+              />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
 function QuoteSection() {
   const ref    = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-12% 0px" });
+
   return (
-    <section ref={ref} className="bg-bonitha-charcoal py-32 border-t border-bonitha-silk/8" aria-label="Celebrity quote">
+    <section ref={ref} className="bg-white py-32 border-t border-[#1A1610]/5" aria-label="Salon philosophy quote">
       <div className="mx-auto max-w-4xl px-8 text-center md:px-14">
-        <motion.div className="mb-8 font-serif font-light leading-none text-bonitha-gold/20 select-none"
+        <motion.div className="mb-8 font-serif font-light leading-none text-[#C5A059]/30 select-none"
           style={{ fontSize: "6rem", lineHeight: 0.7 }}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8, ease: EASE }}
           aria-hidden="true">
-          &ldquo;
+          “
         </motion.div>
         <motion.blockquote
-          className="font-serif italic font-light leading-relaxed text-bonitha-silk/55"
+          className="font-serif italic font-light leading-relaxed text-[#1A1610]/80"
           style={{ fontSize: "clamp(1.2rem, 2.5vw, 2rem)" }}
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.0, delay: 0.2, ease: EASE }}>
-          I&apos;ve been styled by teams across three continents. Bonitha is in a league entirely
-          of their own. The precision, the intuition, the warmth — I return for every major event.
+          We do not just style hair or apply makeup; we craft the prologue to a womans most cherished memories.
         </motion.blockquote>
         <motion.footer className="mt-10 flex flex-col items-center gap-3"
           initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.5 }}>
-          <div className="h-px w-12 bg-bonitha-gold/40" />
-          <cite className="font-sans text-[9.5px] not-italic tracking-[0.3em] uppercase text-bonitha-gold/50">
-            Dinusha Ponnamperuma — Actress · Television
+          <div className="h-px w-12 bg-[#C5A059]/40" />
+          <cite className="font-sans text-[9.5px] not-italic tracking-[0.3em] uppercase text-[#C5A059]">
+            Salon Bonitha Philosophy
           </cite>
         </motion.footer>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Atelier Location (Map) ────────────────────────────────────── */
+function AtelierLocation() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+
+  return (
+    <section ref={ref} className="relative bg-[#1A1610] text-[#FDFBF7] py-24 md:py-32 overflow-hidden" aria-label="Location and Contact">
+      <Image src="/svg4.svg" alt="" width={400} height={400} className="absolute -left-24 bottom-0 w-100 opacity-5 pointer-events-none" />
+      <div className="relative z-10 max-w-7xl mx-auto px-8 md:px-14 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        {/* Text Content */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={inView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 1.0, ease: EASE }}
+        >
+          <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#C5A059] mb-4">Our Sanctuary</p>
+          <h2 className="font-serif text-4xl md:text-5xl mb-8 font-light">The Atelier</h2>
+          <div className="h-px w-12 bg-[#C5A059]/40 mb-10" />
+
+          <div className="space-y-8 font-sans text-[13px] leading-[2.2] text-[#FDFBF7]/70">
+            <div>
+              <h3 className="text-[#FDFBF7] font-medium uppercase tracking-widest text-[10px] mb-2">Location</h3>
+              <p>Salon Bonitha<br />Pannipitiya, Western Province<br />Sri Lanka</p>
+            </div>
+            <div>
+              <h3 className="text-[#FDFBF7] font-medium uppercase tracking-widest text-[10px] mb-2">Hours</h3>
+              <p>Tuesday – Sunday: 9:00 AM – 6:30 PM<br />Monday: Closed (Available for Bridal Bookings)</p>
+            </div>
+            <div>
+              <h3 className="text-[#FDFBF7] font-medium uppercase tracking-widest text-[10px] mb-2">Contact</h3>
+              <p>+94 77 123 4567<br />hello@salonbonitha.com</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Map */}
+        <motion.div
+          className="relative aspect-square md:aspect-4/3 w-full overflow-hidden bg-[#2A2620]"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={inView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 1.2, delay: 0.2, ease: EASE }}
+        >
+          {/* Note the grayscale and contrast filters applied here for aesthetics */}
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63383.08573177893!2d79.91428389669527!3d6.841261324103138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25069caa2f53b%3A0xe7eae3a8b1f1214d!2sPannipitiya!5e0!3m2!1sen!2slk!4v1715400000000!5m2!1sen!2slk"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={false}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="grayscale opacity-80 contrast-125 transition-all duration-700 hover:opacity-100 hover:grayscale-0 hover:contrast-100"
+          />
+        </motion.div>
       </div>
     </section>
   );

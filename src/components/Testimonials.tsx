@@ -109,7 +109,7 @@ export function Testimonials() {
         </div>
 
         {/* Testimonial card */}
-        <div className="relative min-h-[320px]">
+        <div className="relative min-h-80">
           <AnimatePresence custom={direction} mode="wait">
             <motion.div
               key={active}

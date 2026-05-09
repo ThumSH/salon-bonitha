@@ -69,13 +69,13 @@ export function CustomCursor() {
     <>
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 z-[9999] w-2 h-2 rounded-full pointer-events-none opacity-0"
+        className="fixed top-0 left-0 z-9999 w-2 h-2 rounded-full pointer-events-none opacity-0"
         style={{ background: "#D4AF37", willChange: "transform" }}
         aria-hidden="true"
       />
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 z-[9999] rounded-full pointer-events-none opacity-0 transition-[width,height,opacity] duration-300"
+        className="fixed top-0 left-0 z-9999 rounded-full pointer-events-none opacity-0 transition-[width,height,opacity] duration-300"
         style={{
           width: "30px",
           height: "30px",

@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import { Navbar }     from "../../components/Navbar";
 import { Footer }     from "../../components/Footer";
 import { BookingCTA } from "../../components/BookingCTA";
-import { FlowerAccent } from "../../components/FlowerAccent";
+
+const MotionImage = motion(Image);
 
 const EASE      = [0.25, 0.46, 0.45, 0.94] as const;
 const EASE_SILK = [0.22, 1,    0.36, 1   ] as const;
@@ -18,7 +20,7 @@ const SERVICES = [
     name: "Bridal Makeup",
     tag: "The Signature",
     duration: "3 – 4 hrs",
-    img: "https://images.unsplash.com/photo-1595956553066-524e6c1b48a1?q=80&w=800&auto=format&fit=crop",
+    img: "/test.jpeg",
     gradient: "linear-gradient(145deg,#C4A882 0%,#8B6347 45%,#5C3D24 100%)",
     short: "A complete transformation crafted for the most important morning of your life.",
     body: "From the first trial to the altar, we study your features, your heritage, and your vision. Every element — skin, eye, lip, brow — is perfected over multiple sessions until the reflection matches the dream you have carried. Our senior artists arrive at your door on the morning of your wedding, ensuring your experience is serene, unhurried, and extraordinary.",
@@ -34,7 +36,7 @@ const SERVICES = [
     name: "Hair Architecture",
     tag: "The Crown",
     duration: "2 – 3 hrs",
-    img: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=800&auto=format&fit=crop",
+    img: "p-15.webp",
     gradient: "linear-gradient(145deg,#1A1A2E 0%,#2E2E4A 45%,#4A4A6A 100%)",
     short: "Sculptural hair styling that honours Sri Lanka's cultural heritage.",
     body: "Whether a towering Kandyan crown, a fluid contemporary wave, or a braided Osariya-matched updo, each style is an original work of art. We work with your hair's natural texture, structure, and length to construct styles that hold from ceremony through the last dance — without a single pin out of place.",
@@ -50,7 +52,7 @@ const SERVICES = [
     name: "Saree Draping",
     tag: "The Tradition",
     duration: "1 – 2 hrs",
-    img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800&auto=format&fit=crop",
+    img: "p-24.webp",
     gradient: "linear-gradient(145deg,#8B2550 0%,#C4365A 45%,#D4AF37 100%)",
     short: "The mastery of Kandyan, Osariya, and contemporary draping traditions.",
     body: "Precision pleats and architectural folds, draped so immaculately they hold through eight hours of ceremony, dance, and celebration. Our draping artists are specialists in Kandyan, Osariya, Nivi, and modern fusion styles. We arrive with every tool needed to ensure your saree looks as perfect at midnight as it did at the ceremony.",
@@ -66,7 +68,7 @@ const SERVICES = [
     name: "Mehndi Artistry",
     tag: "The Story",
     duration: "2 – 4 hrs",
-    img: "https://images.unsplash.com/photo-1607748851687-ba9a10438621?q=80&w=800&auto=format&fit=crop",
+    img: "test-2.png",
     gradient: "linear-gradient(145deg,#2C1810 0%,#5C3020 45%,#8B4513 100%)",
     short: "Intricate henna narratives that tell the story of your union.",
     body: "Our master mehndi artists fuse traditional geometric motifs with contemporary flourishes to create designs that feel deeply personal. We use only the finest natural henna, ensuring a rich, long-lasting stain. Every design is discussed in detail during consultation — we learn your story and weave it into the pattern.",
@@ -82,7 +84,7 @@ const SERVICES = [
     name: "Celebrity Styling",
     tag: "The Icon",
     duration: "Varies",
-    img: "https://images.unsplash.com/photo-1606136968306-bac2b28c87a5?q=80&w=800&auto=format&fit=crop",
+    img: "p-23.webp",
     gradient: "linear-gradient(145deg,#060402 0%,#1B1208 45%,#2E1B0F 100%)",
     short: "Red carpet, editorial, events — for the woman who is always watched.",
     body: "We have styled Sri Lanka's most celebrated actors, presenters, politicians, and socialites for their most important public moments. From television appearances to magazine covers, from red carpets to gala evenings — our celebrity team understands the demands of camera, flash, and crowd. Available on a retained or per-event basis.",
@@ -113,10 +115,13 @@ const SERVICES = [
 
 /* ─── Page ───────────────────────────────────────────────────────── */
 export default function ServicesPage() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
   const heroRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const inView  = useInView(textRef, { once: true, margin: "-5% 0px" });
+
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroBgY   = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   return (
     <>
@@ -127,62 +132,83 @@ export default function ServicesPage() {
         {/* ── HERO ── */}
         <section
           ref={heroRef}
-          className="relative overflow-hidden flex items-end"
-          style={{ minHeight: "55vh", background: "#F2EDE4" }}
+          className="relative min-h-[70vh] md:min-h-[85vh] overflow-hidden flex items-end bg-[#0D0A06]"
           aria-label="Services hero"
         >
-          <FlowerAccent src="/1.svg" className="top-0 right-[-8%] w-96 md:w-[40rem] mix-blend-multiply" targetOpacity={0.12} />
-          <FlowerAccent src="/4.svg" className="bottom-0 left-[-5%] w-72 md:w-80 mix-blend-multiply" targetOpacity={0.08} />
+          {/* Real hero image with parallax */}
+          <motion.div
+            className="absolute inset-0 z-0"
+            style={{ y: heroBgY, scale: heroScale }}
+            aria-hidden="true"
+          >
+            <MotionImage
+              src="/silk-2.jpg"
+              alt="Services — Salon Bonitha"
+              fill
+              priority
+              className="object-cover object-center"
+            />
+            {/* Dark scrim overlay for ivory text readability */}
+            <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(15, 15, 15, 1) 0%, rgba(0, 0, 0, 0) 70%)" }} />
+          </motion.div>
+
+          {/* Gold grid overlay */}
+          <div className="absolute inset-0 pointer-events-none z-1" style={{
+            backgroundImage: "linear-gradient(rgba(197,160,89,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(197,160,89,0.05) 1px, transparent 1px)",
+            backgroundSize: "80px 80px"
+          }} aria-hidden="true" />
 
           <motion.div
             ref={textRef}
-            className="relative z-10 w-full max-w-7xl mx-auto px-8 pb-20 pt-40 md:px-14"
+            className="relative z-10 w-full max-w-7xl mx-auto px-8 pb-24 pt-48 md:px-14"
           >
-            <motion.div className="flex items-center gap-4 mb-6"
-              initial={{ opacity: 0, x: -20 }} animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 1, ease: EASE }}>
-              <div className="h-px w-10" style={{ background: "#D4AF37" }} />
-              <p className="font-sans text-[9px] tracking-[0.52em] uppercase" style={{ color: "#D4AF37" }}>
-                Salon Bonitha · The Atelier
-              </p>
-            </motion.div>
+            <div className="max-w-2xl md:max-w-3xl">
+              <motion.div className="flex items-center gap-4 mb-6"
+                initial={{ opacity: 0, x: -20 }} animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 1, ease: EASE }}>
+                <div className="h-px w-10" style={{ background: "#C5A059" }} />
+                <p className="font-sans text-[9px] tracking-[0.52em] uppercase" style={{ color: "#C5A059" }}>
+                  Salon Bonitha · The Atelier
+                </p>
+              </motion.div>
 
-            <div className="overflow-hidden mb-8">
-              <motion.h1
-                className="font-serif font-light"
-                style={{ fontSize: "clamp(3rem, 7vw, 7.5rem)", lineHeight: 0.95, color: "#1A1610", letterSpacing: "-0.02em" }}
-                initial={{ y: "110%", opacity: 0 }}
-                animate={inView ? { y: "0%", opacity: 1 } : {}}
-                transition={{ duration: 1.5, ease: EASE_SILK, delay: 0.15 }}
+              <div className="overflow-hidden mb-8">
+                <motion.h1
+                  className="font-serif font-light text-[#FDFBF7]"
+                  style={{ fontSize: "clamp(3.5rem, 9vw, 8rem)", lineHeight: 0.95, letterSpacing: "-0.02em" }}
+                  initial={{ y: "110%", opacity: 0 }}
+                  animate={inView ? { y: "0%", opacity: 1 } : {}}
+                  transition={{ duration: 1.5, ease: EASE_SILK, delay: 0.15 }}
+                >
+                  Six arts.<br />
+                  <em className="italic" style={{ color: "#C5A059" }}>One sanctuary.</em>
+                </motion.h1>
+              </div>
+
+              <motion.p
+                className="font-serif italic font-light max-w-lg text-lg leading-relaxed"
+                style={{ color: "rgba(253,251,247,0.8)" }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
               >
-                Six arts.<br />
-                <em className="italic" style={{ color: "#D4AF37" }}>One sanctuary.</em>
-              </motion.h1>
+                Each discipline refined over two decades into an art form
+                practised by Sri Lanka&apos;s most sought-after artists.
+              </motion.p>
             </div>
-
-            <motion.p
-              className="font-serif italic font-light max-w-lg text-lg leading-relaxed"
-              style={{ color: "rgba(26,22,16,0.5)" }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
-            >
-              Each discipline refined over two decades into an art form
-              practised by Sri Lankas most sought-after artists.
-            </motion.p>
           </motion.div>
         </section>
 
         {/* ── SERVICES ACCORDION ── */}
-        <section className="py-20 lg:py-32" aria-label="Services list">
-          <div className="max-w-7xl mx-auto px-8 md:px-14">
+        <section className="relative py-20 lg:py-32 overflow-hidden" aria-label="Services list">
+          <Image src="/svg2.svg" alt="" width={480} height={480} className="absolute -right-32 top-32 w-120 opacity-[0.03] pointer-events-none" />
+          <Image src="/svg3.svg" alt="" width={480} height={480} className="absolute -left-32 bottom-32 w-120 opacity-[0.03] pointer-events-none" />
+          <div className="relative z-10 max-w-7xl mx-auto px-8 md:px-14">
             {SERVICES.map((s, i) => (
               <ServiceRow
                 key={s.no}
                 s={s}
                 index={i}
-                isOpen={openIdx === i}
-                onToggle={() => setOpenIdx(openIdx === i ? null : i)}
               />
             ))}
             <div className="border-t" style={{ borderColor: "rgba(26,22,16,0.1)" }} />
@@ -203,13 +229,19 @@ export default function ServicesPage() {
 
 /* ─── Service Row ─────────────────────────────────────────────────── */
 function ServiceRow({
-  s, index, isOpen, onToggle,
+  s, index
 }: {
-  s: typeof SERVICES[number]; index: number; isOpen: boolean; onToggle: () => void;
+  s: typeof SERVICES[number]; index: number;
 }) {
   const ref    = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-6% 0px" });
+  const [imageError, setImageError] = useState(false);
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setImageError(false);
+  }, [s.img]);
+  
   return (
     <motion.div
       ref={ref}
@@ -217,18 +249,16 @@ function ServiceRow({
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, ease: EASE, delay: index * 0.05 }}
     >
-      <button
-        onClick={onToggle}
-        className="group w-full text-left border-t transition-colors duration-500"
-        style={{ borderColor: isOpen ? "rgba(212,175,55,0.4)" : "rgba(26,22,16,0.1)" }}
-        aria-expanded={isOpen}
+      <div
+        className="w-full text-left border-t transition-colors duration-500"
+        style={{ borderColor: "rgba(212,175,55,0.4)" }}
       >
         <div className="flex items-center gap-6 py-8 md:py-10">
           <span
             className="shrink-0 font-serif font-light transition-colors duration-500"
             style={{
               fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)",
-              color: isOpen ? "#D4AF37" : "rgba(26,22,16,0.15)",
+              color: "#D4AF37",
             }}
           >
             {s.no}
@@ -238,7 +268,7 @@ function ServiceRow({
             className="flex-1 font-serif font-light leading-snug transition-colors duration-500"
             style={{
               fontSize: "clamp(1.4rem, 2.4vw, 2.4rem)",
-              color: isOpen ? "#1A1610" : "rgba(26,22,16,0.7)",
+              color: "#1A1610",
             }}
           >
             {s.name}
@@ -246,42 +276,21 @@ function ServiceRow({
 
           <span
             className="hidden md:block font-sans text-[9px] tracking-[0.32em] uppercase transition-all duration-500"
-            style={{ color: isOpen ? "#D4AF37" : "rgba(26,22,16,0.25)" }}
+            style={{ color: "#D4AF37" }}
           >
             {s.tag}
           </span>
 
           <span
             className="hidden md:block font-sans text-[9px] tracking-[0.2em] uppercase transition-all duration-500 mr-4"
-            style={{ color: isOpen ? "rgba(26,22,16,0.5)" : "rgba(26,22,16,0.2)" }}
+            style={{ color: "rgba(26,22,16,0.5)" }}
           >
             {s.duration}
           </span>
-
-          <span
-            className="shrink-0 font-light text-xl transition-all duration-500"
-            style={{
-              color: isOpen ? "#D4AF37" : "rgba(26,22,16,0.3)",
-              display: "inline-block",
-              transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-              transitionProperty: "transform, color",
-            }}
-            aria-hidden
-          >
-            +
-          </span>
         </div>
-      </button>
+      </div>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.55, ease: EASE_SILK }}
-            className="overflow-hidden"
-          >
+      <div className="overflow-hidden">
             <div className="pb-16 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 lg:gap-20">
 
               {/* Left — content */}
@@ -290,13 +299,13 @@ function ServiceRow({
                   {s.short}
                 </p>
                 <div className="h-px w-12 mb-6" style={{ background: "#D4AF37" }} />
-                <p className="font-sans text-sm leading-[2]" style={{ color: "rgba(26,22,16,0.5)", fontSize: "0.8rem" }}>
+                <p className="font-sans text-sm leading-loose" style={{ color: "rgba(26,22,16,0.5)", fontSize: "0.8rem" }}>
                   {s.body}
                 </p>
 
                 <div className="mt-8">
                   <p className="font-sans text-[9px] tracking-[0.35em] uppercase mb-4" style={{ color: "#D4AF37" }}>
-                    What's included
+                    What&apos;s included
                   </p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {s.includes.map((item) => (
@@ -333,16 +342,18 @@ function ServiceRow({
 
               {/* Right — image + tiers */}
               <div className="flex flex-col gap-6">
-                <div className="overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                  <img
-                    src={s.img}
-                    alt={s.name}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.background = s.gradient;
-                      (e.target as HTMLImageElement).removeAttribute("src");
-                    }}
-                  />
+                <div className="overflow-hidden relative" style={{ aspectRatio: "4/3" }}>
+                  {imageError ? (
+                    <div className="w-full h-full" style={{ background: s.gradient }} />
+                  ) : (
+                    <Image
+                      src={s.img.startsWith('https') ? s.img : `/${s.img}`}
+                      alt={s.name}
+                      fill
+                      className="object-cover transition-transform duration-700 hover:scale-105"
+                      onError={() => setImageError(true)}
+                    />
+                  )}
                 </div>
 
                 <div style={{ background: "rgba(26,22,16,0.03)", border: "1px solid rgba(26,22,16,0.06)" }} className="p-5">
@@ -355,12 +366,12 @@ function ServiceRow({
                         key={tier.name}
                         className="flex items-center justify-between py-2.5 px-3"
                         style={{
-                          background: tier.featured ? "rgba(212,175,55,0.06)" : "transparent",
-                          border: tier.featured ? "1px solid rgba(212,175,55,0.25)" : "1px solid transparent",
+                          background: "featured" in tier && tier.featured ? "rgba(212,175,55,0.06)" : "transparent",
+                          border: "featured" in tier && tier.featured ? "1px solid rgba(212,175,55,0.25)" : "1px solid transparent",
                         }}
                       >
                         <div>
-                          <span className="font-sans text-xs font-medium" style={{ color: tier.featured ? "#D4AF37" : "rgba(26,22,16,0.7)" }}>
+                          <span className="font-sans text-xs font-medium" style={{ color: "featured" in tier && tier.featured ? "#D4AF37" : "rgba(26,22,16,0.7)" }}>
                             {tier.name}
                           </span>
                           <span className="font-sans text-[9px] ml-2" style={{ color: "rgba(26,22,16,0.35)" }}>
@@ -376,9 +387,7 @@ function ServiceRow({
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
     </motion.div>
   );
 }
@@ -396,8 +405,9 @@ function WhyStrip() {
   ] as const;
 
   return (
-    <section style={{ background: "#1A1610" }} className="py-24 lg:py-32" aria-label="Why Bonitha">
-      <div ref={ref} className="max-w-7xl mx-auto px-8 md:px-14">
+    <section style={{ background: "#1A1610" }} className="relative py-24 lg:py-32 overflow-hidden" aria-label="Why Bonitha">
+      <Image src="/svg4.svg" alt="" width={400} height={400} className="absolute -right-24 -top-24 w-100 opacity-5 pointer-events-none" />
+      <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-8 md:px-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px" style={{ background: "rgba(212,175,55,0.1)" }}>
           {POINTS.map((p, i) => (
             <motion.div

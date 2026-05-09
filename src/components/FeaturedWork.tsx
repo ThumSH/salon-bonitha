@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
@@ -20,8 +21,9 @@ const WORKS = [
     subtitle: "Bespoke Artistry",
     description:
       "A complete transformation from the first trial to the altar. We study your features, your heritage, and your vision to craft a look that is unmistakably yours.",
+    image: "p-11.webp",
     gradient:
-      "linear-gradient(155deg,#1C1006 0%,#2E1D09 40%,#5C3D24 70%,#C4A882 100%)",
+      "linear-gradient(155deg, rgba(28,16,6,0.25) 0%, rgba(46,29,9,0.35) 40%, rgba(92,61,36,0.7) 70%, rgba(196,168,130,0.6) 100%)",
   },
   {
     id: 2, index: "02",
@@ -30,8 +32,9 @@ const WORKS = [
     subtitle: "Hair Architecture",
     description:
       "Sculptural hair styling that draws on Sri Lanka's rich cultural heritage. Whether a towering Kandyan crown or a fluid contemporary wave, each style is an original work of art.",
+    image: "p-25.webp",
     gradient:
-      "linear-gradient(155deg,#060402 0%,#0D0806 40%,#1E1209 70%,#2E1B0F 100%)",
+      "linear-gradient(155deg, rgba(6,4,2,0.75) 0%, rgba(13,8,6,0.65) 40%, rgba(30,18,9,0.7) 70%, rgba(46,27,15,0.6) 100%)",
   },
   {
     id: 3, index: "03",
@@ -40,8 +43,9 @@ const WORKS = [
     subtitle: "Saree & Attire",
     description:
       "The mastery of Kandyan, Osariya, and modern draping styles. Precision pleats and architectural folds draped so immaculately it holds through your entire ceremony.",
+    image: "p-23.webp",
     gradient:
-      "linear-gradient(155deg,#140810 0%,#3D1525 40%,#8B2550 70%,#D4AF37 100%)",
+      "linear-gradient(155deg, rgba(20,8,16,0.95) 0%, rgba(61,21,37,0.65) 40%, rgba(139,37,80,0.7) 70%, rgba(212,175,55,0.5) 100%)",
   },
   {
     id: 4, index: "04",
@@ -50,8 +54,9 @@ const WORKS = [
     subtitle: "The Perfect Canvas",
     description:
       "Pre-wedding skincare rituals and foundational artistry that ensures a luminous, breathing canvas for your most important moments in any light.",
+    image: "test-2.png",
     gradient:
-      "linear-gradient(155deg,#120C04 0%,#3D2910 40%,#6B4A1E 70%,#D4AF37 100%)",
+      "linear-gradient(155deg, rgba(18,12,4,0.95) 0%, rgba(61,41,16,0.85) 40%, rgba(107,74,30,0.7) 70%, rgba(212,175,55,0.5) 100%)",
   },
 ] as const;
 
@@ -77,20 +82,27 @@ export function FeaturedWork() {
       {/* Scroll container — N viewports tall so sticky child has room */}
       <div ref={containerRef} style={{ height: `${n * 100}vh` }}>
 
-        <div className="sticky top-0 h-screen overflow-hidden">
+        <div className="sticky top-0 h-screen overflow-hidden bg-bonitha-alabaster">
 
-          {/* ── Layer 1: Full-bleed gradient "photo" ── */}
-          <div className="absolute inset-0">
+          {/* ── Layer 1: Image Background ── */}
+          <div className="absolute inset-0 lg:top-8 lg:bottom-8 lg:right-8 lg:left-[48%] lg:rounded-xl overflow-hidden shadow-2xl">
             <AnimatePresence mode="sync">
               <motion.div
                 key={`bg-${activeIdx}`}
                 className="absolute inset-0"
-                style={{ background: work.gradient }}
                 initial={{ opacity: 0, scale: 1.06 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.9, ease: EASE }}
-              />
+              >
+                <Image
+                  src={`/${work.image}`}
+                  alt={work.title}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0" style={{ background: work.gradient }} />
+              </motion.div>
             </AnimatePresence>
 
             {/* Silk-weave grain */}
@@ -102,9 +114,6 @@ export function FeaturedWork() {
               }}
             />
           </div>
-
-          {/* ── Layer 2 (desktop): Solid alabaster left panel ── */}
-          <div className="hidden lg:block absolute inset-y-0 left-0 w-[46%] bg-bonitha-alabaster" />
 
           {/* ── Layer 3 (mobile): bottom vignette so text is legible ── */}
           <div
@@ -119,10 +128,10 @@ export function FeaturedWork() {
           <div className="absolute inset-0 z-10 flex">
 
             {/* ── INFO PANEL ── */}
-            <div className="relative flex flex-col justify-between w-full lg:w-[46%] p-8 sm:p-12 lg:p-20">
+            <div className="relative flex flex-col w-full lg:w-[46%] h-full p-8 sm:p-12 lg:p-20">
 
               {/* Top: label + counter */}
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mb-auto">
                 <p className="font-sans text-[8.5px] tracking-[0.42em] uppercase text-bonitha-gold/70">
                   Our Portfolio
                 </p>
@@ -142,13 +151,13 @@ export function FeaturedWork() {
 
               {/* Ghost number — centred behind content */}
               <div
-                className="absolute left-4 lg:left-10 top-1/2 -translate-y-[55%] select-none pointer-events-none"
+                className="absolute left-4 lg:left-10 top-1/2 translate-y-[-55%] select-none pointer-events-none"
                 aria-hidden
               >
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={`ghost-${activeIdx}`}
-                    className="font-serif font-light leading-none text-white/[0.05] lg:text-bonitha-charcoal/[0.05]"
+                    className="font-serif font-light leading-none text-white/5 lg:text-bonitha-charcoal/5"
                     style={{ fontSize: "clamp(8rem, 22vw, 26rem)" }}
                     initial={{ y: 90, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -164,7 +173,7 @@ export function FeaturedWork() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`info-${activeIdx}`}
-                  className="relative z-10 flex flex-col gap-4"
+                  className="relative z-10 flex flex-col gap-4 mb-8 lg:mb-10"
                 >
                   {/* Category */}
                   <motion.p
@@ -223,6 +232,17 @@ export function FeaturedWork() {
                   </motion.p>
                 </motion.div>
               </AnimatePresence>
+
+              {/* View Full Gallery Link */}
+              <div className="pt-6 border-t border-white/15 lg:border-bonitha-charcoal/15 shrink-0">
+                <Link
+                  href="/collection"
+                  className="group inline-flex items-center gap-3 font-sans text-[10px] tracking-[0.28em] uppercase text-white/70 lg:text-bonitha-charcoal/70 hover:text-bonitha-gold lg:hover:text-bonitha-gold transition-colors duration-300"
+                >
+                  View Full Gallery
+                  <span className="h-px w-8 bg-current transition-all duration-300 group-hover:w-12" />
+                </Link>
+              </div>
             </div>
 
             {/* ── RIGHT SPACER + progress indicators (desktop) ── */}
@@ -243,17 +263,6 @@ export function FeaturedWork() {
                 ))}
               </div>
             </div>
-          </div>
-
-          {/* View all — bottom right */}
-          <div className="absolute bottom-10 right-14 z-20 hidden lg:block">
-            <Link
-              href="#collections"
-              className="group inline-flex items-center gap-3 font-sans text-[9px] tracking-[0.28em] uppercase text-white/35 hover:text-bonitha-gold transition-colors duration-300"
-            >
-              View Full Gallery
-              <span className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10" />
-            </Link>
           </div>
 
           {/* Scroll hint — first panel, mobile */}

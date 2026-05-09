@@ -57,7 +57,7 @@ export function Navbar() {
     <motion.nav
       role="navigation"
       aria-label="Main navigation"
-      className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between"
+      className="fixed top-0 left-0 right-0 z-100 flex items-center justify-between"
       animate={{
         backgroundColor: scrolled ? bgScrolled : bgTop,
         backdropFilter:  scrolled ? "blur(22px)" : "blur(8px)",
@@ -120,7 +120,7 @@ export function Navbar() {
 
       {/* Mobile hamburger */}
       <button
-        className="md:hidden flex flex-col justify-center gap-[5px] w-8 h-8 p-1"
+        className="md:hidden flex flex-col justify-center gap-1.25 w-8 h-8 p-1"
         onClick={() => setMenuOpen((v) => !v)}
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}

@@ -13,7 +13,7 @@ const NAV_LINKS = [
 ];
 
 /* Pages whose hero is dark — drawer and scrolled nav use dark colours */
-const DARK_PAGES = ["/collection", "/declarations"];
+const DARK_PAGES = ["/collection"];
 
 export function Navbar() {
   const [scrolled,  setScrolled]  = useState(false);
@@ -66,7 +66,6 @@ export function Navbar() {
     : "border-black/50 text-black bg-white/20 backdrop-blur-sm hover:bg-black hover:text-white";
 
   const bgScrolled = isDark ? "rgba(15,10,5,0.98)" : "rgba(255,253,248,0.98)";
-  const bgTop      = isDark ? "rgba(0,0,0,0.15)"   : "rgba(255,255,255,0.3)";
 
   /* Logo filter: original colour with drop shadow for contrast */
   const logoFilter = isDark ? "drop-shadow(0 2px 6px rgba(0,0,0,0.8))" : "drop-shadow(0 1px 4px rgba(255,255,255,0.7))";
@@ -75,12 +74,12 @@ export function Navbar() {
     <motion.nav
       role="navigation"
       aria-label="Main navigation"
-      className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between"
+      className="fixed top-0 left-0 right-0 z-100 flex items-center justify-between"
       animate={{
-        backgroundColor: scrolled ? bgScrolled : bgTop,
-        backdropFilter:   scrolled ? "blur(22px)" : "blur(8px)",
-        paddingTop:       scrolled ? "0.75rem"  : "1.375rem",
-        paddingBottom:    scrolled ? "0.75rem"  : "1.375rem",
+        backgroundColor: scrolled ? bgScrolled : "transparent",
+        backdropFilter:   scrolled ? "blur(20px)" : "none",
+        paddingTop:       scrolled ? "0.85rem"  : "0.25rem",
+        paddingBottom:    scrolled ? "0.85rem"  : "0.25rem",
         paddingLeft:      "2rem",
         paddingRight:     "2rem",
       }}
@@ -93,9 +92,9 @@ export function Navbar() {
           <img
             src="/logo.svg"
             alt="Salon Bonitha"
-            className="w-auto transition-[filter] duration-500"
+            className="w-auto transition-[filter,height] duration-500 ease-in-out"
             style={{
-              height: "clamp(4.5rem, 8vw, 7rem)",
+              height: scrolled ? "2.4rem" : "clamp(3.5rem, 9vw, 6.5rem)",
               filter: logoFilter,
             }}
           />
@@ -128,16 +127,15 @@ export function Navbar() {
 
       {/* ── Desktop CTA ── */}
       <Link
-        href="/#contact"
-        onClick={(e) => handleHashClick(e, "/#contact")}
-        className={`hidden md:inline-block font-sans text-[10px] font-medium tracking-[0.26em] uppercase px-6 py-3 border transition-all duration-300 ${ctaBorder}`}
+        href="/booking"
+        className={`hidden md:inline-block font-sans text-[9px] font-medium tracking-[0.26em] uppercase px-4 py-2 border transition-all duration-300 ${ctaBorder}`}
       >
         Book Now
       </Link>
 
       {/* ── Mobile hamburger ── */}
       <button
-        className="md:hidden flex flex-col justify-center gap-[5px] w-8 h-8 p-1"
+        className="md:hidden flex flex-col justify-center gap-1.25 w-8 h-8 p-1"
         onClick={() => setMenuOpen((v) => !v)}
         aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
@@ -180,7 +178,7 @@ export function Navbar() {
             aria-hidden="true"
             className="mb-2 w-auto"
             style={{
-              height: "6rem",
+              height: "3.5rem",
               filter: logoFilter,
             }}
           />
@@ -200,8 +198,7 @@ export function Navbar() {
           ))}
 
           <Link
-            href="/#contact"
-            onClick={(e) => handleHashClick(e, "/#contact")}
+            href="/booking"
             className={`mt-4 font-sans text-[10px] tracking-[0.28em] uppercase px-8 py-4
               ${isDark
                 ? "bg-bonitha-gold text-bonitha-charcoal"

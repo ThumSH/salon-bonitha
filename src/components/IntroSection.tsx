@@ -2,9 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from "framer-motion";
-import { FlowerAccent } from "./FlowerAccent";
 
-const EASE = [0.25, 0.46, 0.45, 0.94] as const;
 const EASE_SILK = [0.22, 1, 0.36, 1] as const;
 
 const INTRO_ITEMS = [
@@ -14,7 +12,8 @@ const INTRO_ITEMS = [
     title: "More than makeup.",
     subtitle: "It's an awakening.",
     description: "We believe that every bride possesses a unique, quiet radiance. Our role isn't to mask it, but to bring it to the surface. Using an intuitive blend of time-honoured techniques and modern artistry, we sculpt, drape, and illuminate until your truest self shines through.",
-    image: "https://images.unsplash.com/photo-1595956553066-524e6c1b48a1?q=80&w=1200&auto=format&fit=crop"
+    image: "archi.webp",
+    svg: "/3.svg"
   },
   {
     id: "02",
@@ -22,7 +21,8 @@ const INTRO_ITEMS = [
     title: "Timeless elegance.",
     subtitle: "Woven in tradition.",
     description: "Honouring Sri Lankan heritage with precision and grace. Every drape of the Osariya, every pleat, and every pin is placed with masterful intention, ensuring you look immaculate from the first step down the aisle to the final dance.",
-    image: "https://images.unsplash.com/photo-1595286424266-5e58f411e5ae?q=80&w=1200&auto=format&fit=crop"
+    image: "m-2.webp",
+    svg: "/2.svg"
   },
   {
     id: "03",
@@ -30,7 +30,8 @@ const INTRO_ITEMS = [
     title: "Modern mastery.",
     subtitle: "Flawless execution.",
     description: "Fusing time-honoured techniques with contemporary trends to create a look that feels both classic and breathtakingly modern. We curate your features with editorial precision so you remain flawless in every light, from every angle.",
-    image: "https://images.unsplash.com/photo-1583939002660-8f9f603c621e?q=80&w=1200&auto=format&fit=crop"
+    image: "p-15.webp",
+    svg: "/4.svg"
   }
 ];
 
@@ -63,11 +64,8 @@ export function IntroSection() {
       className="relative bg-bonitha-alabaster"
       aria-label="Introduction"
     >
-      {/* Floating floral accent - top corner */}
-      <FlowerAccent src="/4.svg" className="top-12 right-[-10%] w-72 md:right-[-5%] md:w-xl" targetOpacity={0.12} />
-
-          {/* ── Spacer to create a gap after the Hero section ── */}
-          <div className="h-32 w-full lg:h-48" aria-hidden="true" />
+      {/* ── Spacer to create a gap after the Hero section ── */}
+      <div className="h-32 w-full lg:h-48" aria-hidden="true" />
 
       {/* ── Sticky Viewport ── */}
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-8 md:px-14">
@@ -78,7 +76,7 @@ export function IntroSection() {
           <motion.div
             layout
             transition={{ duration: 1.4, ease: EASE_SILK }}
-            className="relative mx-auto w-full max-w-md aspect-[3/4] lg:mx-0 lg:w-1/2 flex-shrink-0"
+            className="relative mx-auto w-full max-w-md aspect-3/4 lg:mx-0 lg:w-1/2 shrink-0"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -101,7 +99,7 @@ export function IntroSection() {
                 />
                 
                 {/* Elegant bottom vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               </motion.div>
             </AnimatePresence>
 
@@ -126,8 +124,18 @@ export function IntroSection() {
                 animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
                 exit={{ opacity: 0, filter: "blur(8px)", y: -30 }}
                 transition={{ duration: 0.8, ease: EASE_SILK }}
-                className="flex flex-col justify-center"
+                className="relative flex flex-col justify-center"
               >
+                {/* ── Slide SVG Watermark ── */}
+                <motion.img 
+                  src={item.svg} 
+                  alt=""
+                  className={`absolute top-1/2 -translate-y-1/2 -z-10 w-88 md:w-xl mix-blend-multiply pointer-events-none ${isEven ? 'right-[-10%] md:right-[-25%]' : 'left-[-10%] md:left-[-25%]'}`}
+                  initial={{ opacity: 0, scale: 0.85, rotate: isEven ? -8 : 8 }}
+                  animate={{ opacity: 0.08, scale: 1, rotate: 0 }}
+                  transition={{ duration: 1.4, ease: EASE_SILK, delay: 0.2 }}
+                />
+
                 <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.0, delay: 0.2, ease: EASE_SILK }} className="mb-6 font-sans text-[9px] tracking-[0.48em] uppercase text-bonitha-gold">
                   {item.label}
                 </motion.p>

@@ -1,29 +1,55 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 const SERVICES = [
-  "Bridal Makeup",
-  "Hair Architecture",
-  "Saree Draping",
-  "Mehndi Artistry",
-  "Celebrity Styling",
-  "Engagement Looks",
+  { name: "Bridal Makeup", href: "/services" },
+  { name: "Hair Architecture", href: "/services" },
+  { name: "Saree Draping", href: "/services" },
+  { name: "Mehndi Artistry", href: "/services" },
+  { name: "Celebrity Styling", href: "/services" },
+  { name: "Engagement Looks", href: "/services" },
 ];
 
 const DISCOVER = [
-  "Our Story",
-  "Gallery",
-  "Press & Awards",
-  "Testimonials",
-  "Gift Vouchers",
+  { name: "Our Story", href: "/about" },
+  { name: "Collection", href: "/collection" },
+  { name: "Services", href: "/services" },
+  { name: "Declarations", href: "/declarations" },
+  { name: "Book Consultation", href: "/booking" },
 ];
 
 const SOCIALS = [
-  { label: "Instagram",  href: "#" },
-  { label: "Facebook",   href: "#" },
-  { label: "Pinterest",  href: "#" },
-  { label: "WhatsApp",   href: "#" },
+  { 
+    label: "Instagram",  
+    href: "#",
+    icon: (
+      <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    )
+  },
+  { 
+    label: "Facebook",   
+    href: "#",
+    icon: (
+      <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+      </svg>
+    )
+  },
+  { 
+    label: "TikTok",  
+    href: "#",
+    icon: (
+      <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5">
+        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+      </svg>
+    )
+  },
 ];
 
 export function Footer() {
@@ -38,16 +64,25 @@ export function Footer() {
             <p className="mb-1 font-sans text-[9px] tracking-[0.4em] uppercase text-bonitha-gold/50">
               Sri Lanka
             </p>
-            <h2 className="mb-6 font-serif text-6xl font-light tracking-[0.12em] text-bonitha-silk">
-              BONITHA
-            </h2>
-            <div className="mb-6 h-px w-12 bg-bonitha-gold" />
-            <p className="max-w-[240px] font-sans text-[13px] leading-relaxed text-bonitha-silk/45">
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="mb-8 mt-2 block transition-transform duration-500 hover:scale-[1.02] origin-left"
+              aria-label="Scroll to top"
+            >
+              <Image
+                src="/logo.svg"
+                alt="Salon Bonitha"
+                width={400}
+                height={133}
+                className="w-auto h-24 md:h-40"
+              />
+            </button>
+            <p className="max-w-60 font-sans text-[13px] leading-relaxed text-bonitha-silk/45">
               Sri Lanka&apos;s most celebrated bridal and celebrity salon. Where
               artistry meets legacy, one bride at a time.
             </p>
 
-            <div className="mt-12 max-w-[280px]">
+            <div className="mt-12 max-w-70">
               <h3 className="mb-4 font-sans text-[9.5px] tracking-[0.35em] uppercase text-bonitha-gold">
                 The Newsletter
               </h3>
@@ -79,12 +114,12 @@ export function Footer() {
             </h3>
             <ul className="space-y-3">
               {SERVICES.map((s) => (
-                <li key={s}>
+                <li key={s.name}>
                   <Link
-                    href="#"
+                    href={s.href}
                     className="font-sans text-[13px] text-bonitha-silk/45 transition-colors duration-300 hover:text-bonitha-gold"
                   >
-                    {s}
+                    {s.name}
                   </Link>
                 </li>
               ))}
@@ -98,12 +133,12 @@ export function Footer() {
             </h3>
             <ul className="space-y-3">
               {DISCOVER.map((d) => (
-                <li key={d}>
+                <li key={d.name}>
                   <Link
-                    href="#"
+                    href={d.href}
                     className="font-sans text-[13px] text-bonitha-silk/45 transition-colors duration-300 hover:text-bonitha-gold"
                   >
-                    {d}
+                    {d.name}
                   </Link>
                 </li>
               ))}
@@ -132,14 +167,15 @@ export function Footer() {
               ))}
             </div>
 
-            <ul className="flex flex-wrap gap-5">
-              {SOCIALS.map(({ label, href }) => (
+            <ul className="flex flex-wrap gap-4 mt-4">
+              {SOCIALS.map(({ label, href, icon }) => (
                 <li key={label}>
                   <Link
                     href={href}
-                    className="font-sans text-[9.5px] tracking-[0.2em] uppercase text-bonitha-silk/35 transition-colors duration-300 hover:text-bonitha-gold"
+                    aria-label={label}
+                    className="flex items-center justify-center w-10 h-10 rounded-full border border-bonitha-silk/15 text-bonitha-silk/40 transition-all duration-300 hover:border-bonitha-gold hover:text-bonitha-gold hover:-translate-y-1"
                   >
-                    {label}
+                    {icon}
                   </Link>
                 </li>
               ))}

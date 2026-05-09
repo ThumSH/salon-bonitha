@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import { FlowerAccent } from "./FlowerAccent";
 
 const EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -42,25 +42,25 @@ export function BrandStory() {
             "radial-gradient(ellipse 70% 60% at 75% 50%,rgba(212,175,55,0.06) 0%,transparent 70%)",
         }}
       />
-      
-      {/* Floating floral accent - fills the empty bottom-left corner */}
-      <FlowerAccent src="/2.svg" className="bottom-[-10%] left-[-5%] w-72 invert md:w-[36rem]" targetOpacity={0.12} />
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-8 md:px-14 lg:grid-cols-2 lg:gap-24">
 
         {/* ── Left: cinematic "image" panel ── */}
-        <div className="relative h-[480px] overflow-hidden lg:h-[640px]">
+        <div className="relative h-120 overflow-hidden lg:h-160">
           <motion.div
-            className="absolute inset-0"
+            className="absolute inset-[-10%] w-[120%] h-[120%]"
             style={{ y: imageY }}
           >
-            {/* Photographic gradient — warm bridal atelier */}
+            {/* Photographic Background */}
+            <Image
+              src="p-14.webp"
+              alt="Salon Bonitha Atelier"
+              fill
+              className="object-cover"
+            />
+            {/* Mood Overlay */}
             <div
-              className="absolute inset-[-10%]"
-              style={{
-                background:
-                  "linear-gradient(150deg,#1A1209 0%,#2E1D0D 30%,#3D2510 55%,#1A1209 100%)",
-              }}
+              className="absolute inset-0 bg-[#1A1209]/40 mix-blend-multiply"
             />
             {/* Gold atmosphere */}
             <div

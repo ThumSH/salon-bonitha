@@ -1,14 +1,15 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Navbar }      from "../../components/Navbar";
 import { Footer }      from "../../components/Footer";
 import { Testimonials } from "../../components/Testimonials";
-import { FlowerAccent } from "../../components/FlowerAccent";
+import Image from "next/image";
 
+const MotionImage = motion(Image);
 const EASE      = [0.25, 0.46, 0.45, 0.94] as const;
 const EASE_SILK = [0.22, 1,    0.36, 1   ] as const;
 
@@ -41,37 +42,37 @@ const PORTFOLIO = [
   {
     label: "Kandyan Bridal",
     sub: "Traditional Sri Lankan",
-    img: "https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=800&auto=format&fit=crop",
+    img: "ds.webp",
     gradient: "linear-gradient(145deg,#C4A882 0%,#8B6347 45%,#5C3D24 100%)",
   },
   {
     label: "Contemporary Bride",
     sub: "Modern Elegance",
-    img: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop",
+    img: "m-3.webp",
     gradient: "linear-gradient(145deg,#D4C4B0 0%,#A8907A 45%,#7A6050 100%)",
   },
   {
     label: "Traditional Osariya",
     sub: "Heritage Draping",
-    img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800&auto=format&fit=crop",
+    img: "m-2.webp",
     gradient: "linear-gradient(145deg,#8B2550 0%,#C4365A 45%,#D4AF37 100%)",
   },
   {
     label: "Destination Wedding",
     sub: "Wanderlust Ceremony",
-    img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=800&auto=format&fit=crop",
+    img: "p-11.webp",
     gradient: "linear-gradient(145deg,#1A1A2E 0%,#2E2E4A 45%,#4A4A6A 100%)",
   },
   {
     label: "Engagement Look",
     sub: "The Promise",
-    img: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?q=80&w=800&auto=format&fit=crop",
+    img: "p-9.webp",
     gradient: "linear-gradient(145deg,#E8D5C4 0%,#C4A882 45%,#A08060 100%)",
   },
   {
     label: "Civil Ceremony",
     sub: "Intimate Union",
-    img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop",
+    img: "p-13.webp",
     gradient: "linear-gradient(145deg,#2C2520 0%,#4A3530 45%,#6A5040 100%)",
   },
 ] as const;
@@ -146,8 +147,7 @@ export default function BridalPage() {
         ══════════════════════════════════════════════════════ */}
         <section
           ref={heroRef}
-          className="relative min-h-screen overflow-hidden flex items-end"
-          style={{ background: "#0D0A06" }}
+          className="relative min-h-screen overflow-hidden flex items-end bg-[#0D0A06]"
           aria-label="Bridal page hero"
         >
           {/* Real hero image with parallax */}
@@ -156,19 +156,20 @@ export default function BridalPage() {
             style={{ y: heroBgY, scale: heroScale }}
             aria-hidden="true"
           >
-            <img
-              src="https://images.unsplash.com/photo-1595956553066-524e6c1b48a1?q=90&w=2400&auto=format&fit=crop"
+            <MotionImage
+              src="/ab.webp"
               alt="Bridal portrait — Salon Bonitha"
-              className="absolute inset-0 w-full h-full object-cover object-top"
+              fill
+              priority
+              className="object-cover object-left"
             />
-            {/* Cinematic gradient layers */}
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(13,10,6,0.15) 0%, rgba(13,10,6,0.05) 30%, rgba(13,10,6,0.55) 70%, rgba(13,10,6,0.92) 100%)" }} />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(13,10,6,0.35) 0%, transparent 60%)" }} />
+            {/* Dark scrim overlay for ivory text readability */}
+            <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(13, 10, 6, 0.75) 0%, rgba(13, 10, 6, 0.3) 50%, transparent 100%)" }} />
           </motion.div>
 
           {/* Subtle grid overlay */}
-          <div className="absolute inset-0 pointer-events-none z-[1]" style={{
-            backgroundImage: "linear-gradient(rgba(212,175,55,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.03) 1px, transparent 1px)",
+          <div className="absolute inset-0 pointer-events-none z-1" style={{
+            backgroundImage: "linear-gradient(rgba(197,160,89,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(197,160,89,0.05) 1px, transparent 1px)",
             backgroundSize: "80px 80px"
           }} aria-hidden="true" />
 
@@ -179,8 +180,8 @@ export default function BridalPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2, delay: 1.8, ease: EASE }}
           >
-            <p className="font-serif italic text-white/30 text-sm tracking-wide">Est. 2012</p>
-            <p className="font-sans text-[8px] tracking-[0.4em] uppercase text-white/20 mt-1">Colombo · Sri Lanka</p>
+            <p className="font-serif italic text-[#FDFBF7]/60 text-sm tracking-wide">Est. 2012</p>
+            <p className="font-sans text-[8px] tracking-[0.4em] uppercase text-[#FDFBF7]/50 mt-1">Colombo · Sri Lanka</p>
           </motion.div>
 
           {/* Vertical brand text */}
@@ -191,7 +192,7 @@ export default function BridalPage() {
             transition={{ duration: 1.5, delay: 2 }}
           >
             <p
-              className="font-sans text-[8px] tracking-[0.55em] uppercase text-white/20"
+              className="font-sans text-[8px] tracking-[0.55em] uppercase text-[#FDFBF7]/40"
               style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
             >
               Salon Bonitha · Bridal Atelier · 2024
@@ -206,8 +207,8 @@ export default function BridalPage() {
             transition={{ duration: 1, delay: 2.5 }}
             style={{ opacity: heroOpacity }}
           >
-            <p className="font-sans text-[7px] tracking-[0.5em] uppercase text-white/30">Scroll</p>
-            <div className="w-px h-10 bg-gradient-to-b from-white/30 to-transparent" />
+            <p className="font-sans text-[7px] tracking-[0.5em] uppercase text-[#FDFBF7]/50">Scroll</p>
+            <div className="w-px h-10 bg-linear-to-b from-[#FDFBF7]/50 to-transparent" />
           </motion.div>
 
           {/* Hero text */}
@@ -222,8 +223,8 @@ export default function BridalPage() {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 1, ease: EASE }}
             >
-              <div className="h-px w-10" style={{ background: "#D4AF37" }} />
-              <p className="font-sans text-[9px] tracking-[0.52em] uppercase" style={{ color: "#D4AF37" }}>
+              <div className="h-px w-10" style={{ background: "#C5A059" }} />
+              <p className="font-sans text-[9px] tracking-[0.52em] uppercase" style={{ color: "#C5A059" }}>
                 Salon Bonitha · Bridal Atelier
               </p>
             </motion.div>
@@ -233,8 +234,8 @@ export default function BridalPage() {
               {["YOUR MOST", "BEAUTIFUL", "DAY."].map((line, i) => (
                 <div key={line} className="overflow-hidden leading-none">
                   <motion.h1
-                    className="font-serif font-light text-white"
-                    style={{ fontSize: "clamp(3.5rem, 9vw, 10.5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}
+                    className="font-serif font-light text-[#FDFBF7]"
+                    style={{ fontSize: "clamp(3.5rem, 6vw, 6.5rem)", lineHeight: 0.9, letterSpacing: "-0.02em" }}
                     initial={{ y: "110%", opacity: 0 }}
                     animate={inView ? { y: "0%", opacity: 1 } : {}}
                     transition={{ duration: 1.6, ease: EASE_SILK, delay: i * 0.18 + 0.2 }}
@@ -242,7 +243,7 @@ export default function BridalPage() {
                     {i === 2 ? (
                       <span>
                         BEAUTIFUL{" "}
-                        <em className="font-serif font-light italic" style={{ color: "#D4AF37" }}>DAY.</em>
+                          <em className="font-serif font-light italic" style={{ color: "#C5A059" }}>DAY.</em>
                       </span>
                     ) : line}
                   </motion.h1>
@@ -252,7 +253,7 @@ export default function BridalPage() {
 
             <div className="flex flex-col md:flex-row md:items-end gap-8 md:gap-16">
               <motion.p
-                className="max-w-md font-serif italic font-light text-lg leading-relaxed text-white/50 md:text-xl"
+                className="max-w-md font-serif italic font-light text-lg leading-relaxed text-[#FDFBF7]/80 md:text-xl"
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.9, delay: 1, ease: EASE }}
@@ -268,9 +269,9 @@ export default function BridalPage() {
               >
                 <Link
                   href="/#contact"
-                  className="group inline-flex items-center gap-4 font-sans text-[9px] tracking-[0.38em] uppercase text-white/70 hover:text-white transition-colors duration-300"
+                  className="group inline-flex items-center gap-4 font-sans text-[9px] tracking-[0.38em] uppercase text-[#FDFBF7] hover:text-[#C5A059] transition-colors duration-300"
                 >
-                  <span className="w-8 h-px transition-all duration-500 group-hover:w-14" style={{ background: "#D4AF37" }} />
+                  <span className="w-8 h-px transition-all duration-500 group-hover:w-14" style={{ background: "#C5A059" }} />
                   Begin Your Journey
                 </Link>
               </motion.div>
@@ -396,10 +397,11 @@ function EditorialIntro() {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 1.2, ease: EASE_SILK }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1000&auto=format&fit=crop"
+              <Image
+                src="/p-26.webp"
                 alt="Bonitha bridal artist at work"
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
               />
               {/* Gold-frame accent */}
               <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "inset 0 0 0 1px rgba(212,175,55,0.2)" }} />
@@ -413,10 +415,11 @@ function EditorialIntro() {
               animate={inView ? { opacity: 1, y: 0, x: 0 } : {}}
               transition={{ duration: 1.2, delay: 0.3, ease: EASE_SILK }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?q=80&w=600&auto=format&fit=crop"
+              <Image
+                src="/p-25.webp"
                 alt="Bride detail — jewellery and hair"
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
               />
               <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: "inset 0 0 0 1px rgba(212,175,55,0.25)" }} />
             </motion.div>
@@ -477,7 +480,7 @@ function EditorialIntro() {
             </motion.p>
 
             <motion.p
-              className="font-sans text-sm leading-[2]"
+              className="font-sans text-sm leading-loose"
               style={{ color: "rgba(26,22,16,0.42)", fontSize: "0.8rem", letterSpacing: "0.02em" }}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -705,73 +708,95 @@ function PortfolioGrid() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
           {PORTFOLIO.map((item, i) => (
-            <motion.div
+            <PortfolioItem
               key={item.label}
-              className="group relative overflow-hidden cursor-pointer"
-              style={{ aspectRatio: i === 0 || i === 5 ? "3/4" : "3/4" }}
-              initial={{ opacity: 0, y: 40, scale: 0.97 }}
-              animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 1.0, ease: EASE, delay: i * 0.1 }}
-              onMouseEnter={() => setHovered(i)}
-              onMouseLeave={() => setHovered(null)}
-            >
-              {/* Photo */}
-              <div
-                className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                style={{ background: item.gradient }}
-              >
-                <img
-                  src={item.img}
-                  alt={item.label}
-                  className="w-full h-full object-cover opacity-80 mix-blend-overlay"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
-              </div>
-
-              {/* Gold shimmer overlay on hover */}
-              <AnimatePresence>
-                {hovered === i && (
-                  <motion.div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{ background: "linear-gradient(135deg, rgba(212,175,55,0.08) 0%, transparent 60%)" }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                )}
-              </AnimatePresence>
-
-              {/* Texture */}
-              <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{
-                backgroundImage: "repeating-linear-gradient(45deg,#D4AF37 0px,#D4AF37 1px,transparent 1px,transparent 9px)"
-              }} />
-
-              {/* Bottom gradient */}
-              <div className="absolute inset-x-0 bottom-0 h-3/4 pointer-events-none" style={{
-                background: "linear-gradient(to top,rgba(13,10,6,0.9) 0%,transparent 100%)"
-              }} />
-
-              {/* Label */}
-              <div className="absolute inset-x-0 bottom-0 z-10 p-5">
-                <p className="font-sans text-[8px] tracking-[0.35em] uppercase mb-1.5" style={{ color: "rgba(212,175,55,0.6)" }}>
-                  {item.sub}
-                </p>
-                <p className="font-serif text-base font-light text-white leading-snug">{item.label}</p>
-                <div className="mt-3 h-px w-0 transition-all duration-700 delay-75 group-hover:w-8" style={{ background: "#D4AF37" }} />
-              </div>
-
-              {/* Index */}
-              <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="font-serif font-light text-xs" style={{ color: "rgba(212,175,55,0.5)" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-            </motion.div>
+              item={item}
+              i={i}
+              inView={inView}
+              hovered={hovered}
+              setHovered={setHovered}
+            />
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function PortfolioItem({ item, i, inView, hovered, setHovered }: { item: typeof PORTFOLIO[number], i: number, inView: boolean, hovered: number | null, setHovered: (i: number | null) => void }) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setImgError(false);
+  }, [item.img]);
+
+  return (
+    <motion.div
+      className="group relative overflow-hidden cursor-pointer"
+      style={{ aspectRatio: i === 0 || i === 5 ? "3/4" : "3/4" }}
+      initial={{ opacity: 0, y: 40, scale: 0.97 }}
+      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ duration: 1.0, ease: EASE, delay: i * 0.1 }}
+      onMouseEnter={() => setHovered(i)}
+      onMouseLeave={() => setHovered(null)}
+    >
+      {/* Photo */}
+      <div
+        className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        style={{ background: item.gradient }}
+      >
+        {!imgError && (
+          <Image
+            src={`/${item.img}`}
+            alt={item.label}
+            fill
+            className="object-cover opacity-80 mix-blend-overlay"
+            onError={() => setImgError(true)}
+          />
+        )}
+      </div>
+
+      {/* Gold shimmer overlay on hover */}
+      <AnimatePresence>
+        {hovered === i && (
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "linear-gradient(135deg, rgba(212,175,55,0.08) 0%, transparent 60%)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Texture */}
+      <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{
+        backgroundImage: "repeating-linear-gradient(45deg,#D4AF37 0px,#D4AF37 1px,transparent 1px,transparent 9px)"
+      }} />
+
+      {/* Bottom gradient */}
+      <div className="absolute inset-x-0 bottom-0 h-3/4 pointer-events-none" style={{
+        background: "linear-gradient(to top,rgba(13,10,6,0.9) 0%,transparent 100%)"
+      }} />
+
+      {/* Label */}
+      <div className="absolute inset-x-0 bottom-0 z-10 p-5">
+        <p className="font-sans text-[8px] tracking-[0.35em] uppercase mb-1.5" style={{ color: "rgba(212,175,55,0.6)" }}>
+          {item.sub}
+        </p>
+        <p className="font-serif text-base font-light text-white leading-snug">{item.label}</p>
+        <div className="mt-3 h-px w-0 transition-all duration-700 delay-75 group-hover:w-8" style={{ background: "#D4AF37" }} />
+      </div>
+
+      {/* Index */}
+      <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <span className="font-serif font-light text-xs" style={{ color: "rgba(212,175,55,0.5)" }}>
+          {String(i + 1).padStart(2, "0")}
+        </span>
+      </div>
+    </motion.div>
   );
 }
 
@@ -784,10 +809,11 @@ function QuoteSection() {
     <section className="relative overflow-hidden py-40" aria-label="Bonitha philosophy">
       {/* Background image */}
       <div className="absolute inset-0">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=2000&auto=format&fit=crop"
           alt=""
-          className="w-full h-full object-cover"
+          fill
+          className="object-cover"
           aria-hidden="true"
         />
         <div className="absolute inset-0" style={{ background: "rgba(13,10,6,0.82)" }} />
